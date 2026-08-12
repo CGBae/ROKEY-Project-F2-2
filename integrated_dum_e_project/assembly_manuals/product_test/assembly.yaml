@@ -1,0 +1,63 @@
+# 이 파일을 복사해 실제 제품용 매뉴얼을 만드세요.
+# TODO 표시 값은 실제 작업이 정해진 뒤 교체해야 합니다.
+manual_id: TODO_PRODUCT_V1
+product: TODO_PRODUCT_NAME
+version: "0.1-draft"
+description: >-
+  TODO: 제품과 조립 작업의 범위, 정상 완성 상태를 설명하세요.
+
+parts:
+  - id: TODO_PART_ID
+    name_ko: TODO 부품명
+    visual_queries: ["TODO English visual query"]
+    description: "TODO: 색상, 형태, 재질, 식별 특징"
+
+tools:
+  - id: TODO_TOOL_ID
+    name_ko: TODO 공구명
+    description: "TODO: 공구 규격과 사용 목적"
+
+steps:
+  - id: step_01
+    order: 1
+    title: TODO 첫 번째 단계 제목
+    instruction: >-
+      TODO: 작업자가 무엇을 어느 방향으로 어느 위치에 어떻게 해야 하는지
+      수치와 기준점을 포함해 작성하세요.
+    required_parts: [TODO_PART_ID]
+    required_tools: [TODO_TOOL_ID]
+    safety_notes:
+      - "TODO: 이 단계의 끼임, 날카로운 모서리, 전기 등 안전 주의사항"
+    preconditions:
+      - id: workspace_ready
+        type: TODO
+        description: "TODO: 시작 전에 만족해야 하는 조건"
+    completion_conditions:
+      # 자동 인지 조건이 정해지기 전에는 C 키로 작업자가 확인합니다.
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 작업자 수동 완료 확인
+      # 추후 예시:
+      # - id: part_is_visible
+      #   type: part_visible
+      #   part: TODO_PART_ID
+      # - id: alignment_tolerance
+      #   type: measurement
+      #   name: offset_mm
+      #   max: 3.0
+    error_conditions: []
+      # 추후 실제 오조립 조건과 안내 문구를 추가하세요.
+      # - id: reversed_part
+      #   type: relation
+      #   subject: TODO_PART_ID
+      #   relation: reversed_against
+      #   object: TODO_REFERENCE_ID
+      #   message: 부품 방향이 반대입니다.
+    references:
+      images: []
+        # - media/step_01/correct.jpg
+        # - media/step_01/wrong_reversed.jpg
+      videos: []
+        # - file: media/step_01/demonstration.mp4
+        #   start_s: 0
+        #   end_s: 12

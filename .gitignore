@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ROS / colcon build outputs
+build/
+install/
+log/
+
+# Local secrets and runtime data
+.env
+*.sqlite3
+*.db
+copilot_data/
+llm/cache_tts/
+inspections/
+
+# Large/generated assets
+docs/*.ppt
+docs/*.pptx
+docs/*.mp4
+docs/*.webm
+docs/*.gif
+fruits/
+backups/
+
+# Local calibration bundles are machine-specific
+webcam_calibration/
+

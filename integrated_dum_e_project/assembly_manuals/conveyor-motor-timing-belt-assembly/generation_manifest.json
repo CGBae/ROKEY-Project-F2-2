@@ -1,0 +1,31 @@
+{
+  "source_pdf": "conveyor_motor_timing_belt_assembly.pdf",
+  "source_size_bytes": 25094629,
+  "source_sha256": "c016e5abdf101b44608cb55ae0006cf8202facfa20892fc69eedba8b42db0b70",
+  "source_pages": 11,
+  "manual_id": "CONVEYOR_MOTOR_TIMING_BELT_V1_0",
+  "product_slug": "conveyor-motor-timing-belt-assembly",
+  "step_count": 5,
+  "generated_at_ms": 1786411821977,
+  "step_images": {
+    "step_01": [
+      "media/step_01/page_004.jpg",
+      "media/step_01/page_005.jpg"
+    ],
+    "step_02": [
+      "media/step_02/page_006.jpg",
+      "media/step_02/page_007.jpg"
+    ],
+    "step_03": [
+      "media/step_03/page_008.jpg"
+    ],
+    "step_04": [
+      "media/step_04/page_009.jpg"
+    ],
+    "step_05": [
+      "media/step_05/page_010.jpg",
+      "media/step_05/page_011.jpg"
+    ]
+  },
+  "human_review_required": true
+}

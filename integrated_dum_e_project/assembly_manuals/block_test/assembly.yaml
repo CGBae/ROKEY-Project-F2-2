@@ -1,0 +1,242 @@
+manual_id: PERFORATED_PLATE_BRACKET_TEST_V1
+product: 천공 플레이트 연결 브래킷 조립 테스트
+version: "1.0-draft"
+description: >-
+  천공 사각 플레이트에 슬롯형 연결 바와 나사식 체결부를 결합하고
+  링 스패너로 조이는 작업을 위한 테스트 매뉴얼이다. 사진만으로 부품의
+  정확한 규격과 요구 체결 토크를 확인할 수 없으므로, 실제 규격서 확인 전에는
+  교육 및 코파일럿 기능 검증 용도로만 사용한다.
+
+parts:
+  - id: perforated_plate
+    name_ko: 천공 사각 플레이트
+    visual_queries:
+      - square perforated metal plate
+    description: 여러 개의 원형 구멍이 배열된 사각 금속 플레이트
+
+  - id: slotted_link
+    name_ko: 슬롯형 연결 바
+    visual_queries:
+      - narrow metal link with three holes
+    description: 길쭉한 형상에 세 개의 구멍이 있는 금속 연결 부품
+
+  - id: threaded_fastener
+    name_ko: 나사식 체결부
+    visual_queries:
+      - black threaded fastener
+    description: 플레이트와 연결 바를 관통해 고정하는 검은색 나사식 체결 부품
+
+  - id: black_nut
+    name_ko: 검은색 체결 너트
+    visual_queries:
+      - black fastening nut
+    description: 나사식 체결부의 반대편에서 조이는 검은색 너트 또는 노브
+
+tools:
+  - id: ring_spanner
+    name_ko: 링 스패너
+    description: 최종 체결에 사용하는 링 형태의 스패너. 정확한 규격은 실제 공구에서 확인해야 한다.
+
+steps:
+  - id: step_01
+    order: 1
+    title: 부품 배치 및 확인
+    instruction: >-
+      천공 사각 플레이트와 슬롯형 연결 바를 작업대에 놓고, 두 부품이 모두
+      준비됐는지 확인하세요.
+    required_parts: [perforated_plate, slotted_link]
+    required_tools: []
+    safety_notes:
+      - 금속 부품의 모서리에 손을 베이지 않도록 주의하세요.
+    preconditions: []
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 두 금속 부품의 준비 상태를 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["천공 사각 플레이트와 슬롯형 연결 바가 서로 분리된 채 작업대에 보인다"]
+      absent_or_not_done: ["체결부와 너트가 조립되지 않았다"]
+
+  - id: step_02
+    order: 2
+    title: 연결 바 위치 맞추기
+    instruction: >-
+      슬롯형 연결 바를 천공 사각 플레이트의 가장자리 구멍 위에 겹쳐 놓고,
+      체결할 구멍의 중심이 서로 맞도록 정렬하세요.
+    required_parts: [perforated_plate, slotted_link]
+    required_tools: []
+    safety_notes:
+      - 정렬 중 두 부품 사이에 손가락이 끼이지 않도록 주의하세요.
+    preconditions:
+      - id: parts_prepared
+        type: manual_confirmation
+        description: 1단계의 부품 준비가 완료됨
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 연결 바와 플레이트 구멍의 정렬을 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["슬롯형 연결 바가 플레이트 위에 겹쳐진다", "체결할 두 구멍의 중심이 맞아 보인다"]
+      absent_or_not_done: ["검은색 체결부가 구멍을 관통하지 않았다"]
+
+  - id: step_03
+    order: 3
+    title: 나사식 체결부 준비
+    instruction: >-
+      정렬된 구멍을 유지한 상태에서 검은색 나사식 체결부를 준비하고,
+      체결부가 삽입될 방향을 확인하세요.
+    required_parts: [perforated_plate, slotted_link, threaded_fastener]
+    required_tools: []
+    safety_notes: []
+    preconditions:
+      - id: holes_aligned
+        type: manual_confirmation
+        description: 플레이트와 연결 바의 체결 구멍이 정렬됨
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 나사식 체결부의 삽입 방향을 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["플레이트와 연결 바의 구멍이 정렬되어 있다", "검은색 나사식 체결부가 근처에 준비되어 있다"]
+      absent_or_not_done: ["체결부가 아직 두 부품을 관통하지 않았다"]
+
+  - id: step_04
+    order: 4
+    title: 체결부 삽입
+    instruction: >-
+      나사식 체결부를 정렬된 플레이트와 연결 바의 구멍에 통과시키세요.
+      삽입 중 두 부품의 정렬이 흐트러지지 않도록 잡아 주세요.
+    required_parts: [perforated_plate, slotted_link, threaded_fastener]
+    required_tools: []
+    safety_notes:
+      - 체결부를 억지로 밀어 넣지 마세요.
+    preconditions:
+      - id: insertion_direction_checked
+        type: manual_confirmation
+        description: 체결부 삽입 방향이 확인됨
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 체결부가 두 금속 부품을 관통했음을 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["검은색 체결부가 연결 바와 플레이트의 정렬된 구멍을 관통한다"]
+      absent_or_not_done: ["검은색 너트는 아직 체결되지 않았다"]
+
+  - id: step_05
+    order: 5
+    title: 체결부 자리 잡기
+    instruction: >-
+      체결부의 머리 또는 받침 부분이 연결 바 표면에 안정적으로 닿도록 위치를
+      조정하고, 플레이트와 연결 바가 밀착됐는지 확인하세요.
+    required_parts: [perforated_plate, slotted_link, threaded_fastener]
+    required_tools: []
+    safety_notes: []
+    preconditions:
+      - id: fastener_inserted
+        type: manual_confirmation
+        description: 체결부가 구멍을 관통함
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 체결부와 두 금속 부품의 밀착 상태를 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["체결부의 머리 또는 받침이 연결 바 표면에 닿아 있다", "플레이트와 연결 바가 밀착되어 있다"]
+      absent_or_not_done: ["너트는 아직 조여지지 않았다"]
+
+  - id: step_06
+    order: 6
+    title: 검은색 너트 준비
+    instruction: >-
+      체결부의 반대편에 결합할 검은색 너트를 준비하고, 나사산이 손상되거나
+      이물질이 묻지 않았는지 확인하세요.
+    required_parts: [black_nut, threaded_fastener]
+    required_tools: []
+    safety_notes: []
+    preconditions:
+      - id: fastener_seated
+        type: manual_confirmation
+        description: 체결부가 제 위치에 자리 잡음
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 검은색 너트 상태를 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["검은색 너트가 체결부 반대편 근처에 준비되어 있다"]
+      absent_or_not_done: ["너트가 체결부에 완전히 조여지지 않았다"]
+
+  - id: step_07
+    order: 7
+    title: 너트 손 체결
+    instruction: >-
+      검은색 너트를 나사식 체결부에 올바르게 맞춘 뒤 손으로 돌려 결합하세요.
+      처음부터 비스듬하게 물리지 않도록 확인하세요.
+    required_parts: [black_nut, threaded_fastener]
+    required_tools: []
+    safety_notes:
+      - 나사산이 맞지 않으면 힘을 주지 말고 다시 정렬하세요.
+    preconditions:
+      - id: nut_checked
+        type: manual_confirmation
+        description: 검은색 너트 상태가 확인됨
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 너트가 손으로 정상적으로 체결됐음을 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["검은색 너트가 체결부의 나사산에 물려 있다", "너트가 비스듬하지 않게 결합되어 있다"]
+      absent_or_not_done: ["링 스패너로 최종 조임하지 않았다"]
+
+  - id: step_08
+    order: 8
+    title: 링 스패너 준비
+    instruction: >-
+      체결부 규격에 맞는 링 스패너를 준비하고 체결 위치에 접근 가능한지
+      확인하세요. 사진만으로 정확한 스패너 규격은 확정하지 마세요.
+    required_parts: [perforated_plate, slotted_link, threaded_fastener, black_nut]
+    required_tools: [ring_spanner]
+    safety_notes:
+      - 규격이 맞지 않는 공구는 사용하지 마세요.
+    preconditions:
+      - id: nut_hand_tightened
+        type: manual_confirmation
+        description: 검은색 너트가 손으로 체결됨
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 적합한 링 스패너 준비를 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["너트가 손으로 체결된 조립체와 링 스패너가 함께 보인다"]
+      absent_or_not_done: ["스패너로 최종 체결이 완료되지 않았다"]
+
+  - id: step_09
+    order: 9
+    title: 최종 조임 및 조립 상태 확인
+    instruction: >-
+      링 스패너로 체결부를 조이세요. 공식 규격의 체결 토크가 제공되지 않았으므로
+      과도하게 조이지 말고, 실제 작업에 사용하기 전 제조사 또는 품질 기준의 토크를
+      확인하세요. 조임 후 연결 바가 플레이트에 안정적으로 고정됐는지 확인하세요.
+    required_parts: [perforated_plate, slotted_link, threaded_fastener, black_nut]
+    required_tools: [ring_spanner]
+    safety_notes:
+      - 과도한 힘으로 부품이나 나사산을 손상시키지 마세요.
+      - 실제 제품에서는 승인된 체결 토크를 반드시 적용하세요.
+    preconditions:
+      - id: correct_spanner_ready
+        type: manual_confirmation
+        description: 적합한 링 스패너가 준비됨
+    completion_conditions:
+      - id: operator_confirmed
+        type: manual_confirmation
+        description: 최종 조임과 조립 상태를 작업자가 확인함
+    error_conditions: []
+    visual_state:
+      required: ["검은색 너트와 체결부가 조여져 연결 바가 플레이트에 고정되어 있다", "연결 바와 플레이트 사이에 눈에 띄는 틈이 없다"]
+      cannot_verify_visually: ["정확한 체결 토크", "내부 나사산 상태"]

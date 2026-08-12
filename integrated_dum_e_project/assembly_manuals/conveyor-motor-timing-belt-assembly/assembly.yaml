@@ -1,0 +1,493 @@
+manual_id: CONVEYOR_MOTOR_TIMING_BELT_V1_0
+product: 컨베이어 벨트 모터 및 타이밍 벨트 조립체
+version: v1.0
+description: 컨베이어 본체에 스텝모터와 두 개의 검은색 타공판을 결합하고, 모터 축 풀리와 본체 측 풀리를 타이밍 벨트로 연결하는 공식 5단계 조립 매뉴얼이다.
+source:
+  pdf: source_manual.pdf
+  original_filename: conveyor_motor_timing_belt_assembly.pdf
+  title: 컨베이어 벨트 모터 조립 및 타이밍 벨트 연결 조립서
+  manufacturer: null
+  generated_by_ai: true
+  requires_human_review: true
+parts:
+- id: black_perforated_plate
+  name_ko: 검은색 타공판
+  visual_queries:
+  - 검은색 직사각형 타공판
+  - 중앙 원형 개구부가 있는 검은색 모터 브라켓
+  - 다수의 원형 체결홀이 있는 검은색 판
+  description: 60×80mm 검은색 타공판 2개. 한 개는 스텝모터 측 브라켓으로, 다른 한 개는 최종적으로 컨베이어 본체에 결합한다.
+- id: stepper_motor
+  name_ko: 스텝모터
+  visual_queries:
+  - 사각형 검은색 스텝모터
+  - 중앙 축과 소형 풀리가 보이는 모터
+  - 24B 스텝모터
+  description: 규격 24B 스텝모터 1개.
+- id: profile_fixing_bolt
+  name_ko: 프로파일 고정 볼트
+  visual_queries:
+  - 은색 둥근머리 긴 볼트
+  - 타공판 상단 두 홀을 통과한 프로파일 고정 볼트
+  description: 부품 목록상 M10 둥근머리 45mm 볼트 4개. STEP 02에서 2개, STEP 05에서 2개를 사용한다.
+- id: profile_t_nut
+  name_ko: 프로파일 고정 너트(T너트)
+  visual_queries:
+  - 은색 T너트
+  - 알루미늄 프로파일 홈 안의 사각 너트
+  - 볼트 끝에 가체결된 프로파일 너트
+  description: 프로파일 홈에 삽입하는 고정 너트 4개.
+- id: motor_fixing_screw
+  name_ko: 스텝모터 고정 나사
+  visual_queries:
+  - 짧은 은색 둥근머리 나사 4개
+  - 모터 플랜지 주변 네 개의 체결 나사
+  description: M5 둥근머리 30mm 나사 4개.
+- id: timing_belt
+  name_ko: 타이밍 벨트
+  visual_queries:
+  - 검은색 톱니형 폐루프 벨트
+  - 두 풀리를 연결하는 검은색 타이밍 벨트
+  description: 모터 축 풀리와 컨베이어 본체 측 풀리를 연결하는 타이밍 벨트 1개.
+- id: conveyor_body
+  name_ko: 컨베이어 벨트 본체
+  visual_queries:
+  - 녹색 컨베이어 벨트
+  - 은색 알루미늄 프로파일 프레임
+  - 컨베이어 끝단의 큰 본체 측 풀리
+  description: 프로파일 홈, 본체 측 풀리 및 녹색 컨베이어 벨트를 포함한 컨베이어 본체 1개.
+tools:
+- id: phillips_screwdriver
+  name_ko: 십자 드라이버(+)
+  description: M5 모터 고정 나사와 프로파일 고정 볼트 체결에 사용한다.
+- id: adjustable_wrench
+  name_ko: 몽키렌치
+  description: 볼트 및 너트 체결 보조용 공구로 부품 목록에 기재되어 있다.
+- id: digital_caliper
+  name_ko: 디지털 버니어캘리퍼스
+  description: 부품 치수 측정용 공구로 부품 목록에 기재되어 있다.
+global_warnings:
+- 문서에는 체결 토크, 벨트 장력 수치, 전기 연결 또는 동작 시험 절차가 제공되지 않는다.
+- STEP 03에서는 타이밍 벨트 조립 전까지 모터 조립체의 프로파일 고정 볼트를 완전 체결하지 않고 유격을 유지한다.
+- STEP 04에서 벨트 텐션 조정 후 프로파일 고정 볼트를 최종 체결해 유격이 없도록 한다.
+steps:
+- id: step_01
+  order: 1
+  title: 타공판과 스텝모터 결합
+  instruction: 검은색 타공판의 모터 장착 위치에 스텝모터를 맞춰 통과시킨다. M5 둥근머리 30mm 나사 4개를 모터 플랜지의 네 체결 위치에 삽입하고, 십자 드라이버로 4개 모두 체결한다.
+  required_parts:
+  - black_perforated_plate
+  - stepper_motor
+  - motor_fixing_screw
+  required_tools:
+  - phillips_screwdriver
+  safety_notes: []
+  preconditions: []
+  completion_conditions:
+  - id: operator_confirmed
+    type: manual_confirmation
+    description: 스텝모터가 타공판에 결합되고, 모터 주변의 M5 나사 4개가 모두 체결되어 있다.
+  error_conditions:
+  - id: visual_error_01
+    type: vision_review
+    description: 모터 플랜지 주변의 지정 체결 위치에 나사가 4개 모두 보이지 않으면 완료로 판정하지 않는다.
+  - id: visual_error_02
+    type: vision_review
+    description: 모터와 타공판 사이의 결합 관계가 확인되지 않으면 다음 단계로 진행하지 않는다.
+  visual_checks:
+  - id: visual_element_01
+    kind: required
+    description: 타공판 중앙부를 통과한 스텝모터 본체
+    required: true
+  - id: visual_element_02
+    kind: required
+    description: 모터 플랜지 주변에 배치된 은색 M5 체결 나사 4개
+    required: true
+  - id: visual_element_03
+    kind: required
+    description: 타공판 한쪽 면에서 돌출된 모터 축 및 풀리
+    required: true
+  - id: visual_relation_01
+    kind: required
+    description: 스텝모터 본체는 타공판의 모터 장착면 반대쪽에 위치하고, 모터 축은 타공판 중앙 원형 개구부를 통해 반대면으로 돌출된다.
+    required: true
+  - id: visual_relation_02
+    kind: required
+    description: M5 나사 4개는 중앙 모터 축을 둘러싼 모터 장착 위치에 각각 하나씩 위치한다.
+    required: true
+  - id: visual_relation_03
+    kind: required
+    description: 타공판의 많은 보조 타공홀과 달리, 체결된 나사 4개는 모터 플랜지 결합 위치에 집중되어 있다.
+    required: true
+  - id: visual_error_01
+    kind: error
+    description: 모터 플랜지 주변의 지정 체결 위치에 나사가 4개 모두 보이지 않으면 완료로 판정하지 않는다.
+    required: false
+  - id: visual_error_02
+    kind: error
+    description: 모터와 타공판 사이의 결합 관계가 확인되지 않으면 다음 단계로 진행하지 않는다.
+    required: false
+  references:
+    images:
+    - media/step_01/page_004.jpg
+    - media/step_01/page_005.jpg
+    videos: []
+  visual_state:
+    summary: 검은색 타공판 중앙 원형 개구부에 스텝모터가 결합된 단일 모터-타공판 조립체이다.
+    new_elements:
+    - 타공판 중앙부를 통과한 스텝모터 본체
+    - 모터 플랜지 주변에 배치된 은색 M5 체결 나사 4개
+    - 타공판 한쪽 면에서 돌출된 모터 축 및 풀리
+    spatial_relations:
+    - 스텝모터 본체는 타공판의 모터 장착면 반대쪽에 위치하고, 모터 축은 타공판 중앙 원형 개구부를 통해 반대면으로 돌출된다.
+    - M5 나사 4개는 중앙 모터 축을 둘러싼 모터 장착 위치에 각각 하나씩 위치한다.
+    - 타공판의 많은 보조 타공홀과 달리, 체결된 나사 4개는 모터 플랜지 결합 위치에 집중되어 있다.
+    distinguish_prev: 분리된 모터와 타공판, 별도 나사들이 보이던 상태에서 모터와 타공판이 하나의 강체 조립체가 되고 나사 4개가 장착된 상태로 바뀐다.
+    distinguish_next: 다음 단계에서는 타공판 네 모서리 중 모터 축이 보이는 면을 기준으로 위쪽 두 홀에 더 긴 프로파일 고정 볼트 2개와 T너트 2개가 추가된다.
+    camera_note: 타공판의 양면을 확인할 수 있도록 모터 축이 보이는 면과 모터 본체가 보이는 면을 번갈아 관찰한다.
+    uncertain:
+    - M5 나사의 실제 체결 토크와 나사산의 완전 체결 상태는 RealSense 영상만으로 확인할 수 없다.
+    - 모터의 전기적 동작 여부는 이 단계의 카메라 관찰만으로 확인할 수 없다.
+    - 문서에는 모터 고정 나사의 토크값 또는 체결 순서가 명시되어 있지 않다.
+    source_evidence:
+    - 'STEP 01: 검은색 타공판 1개, 스텝모터 1개, M5 둥근머리 30mm 나사 4개 사용'
+    - '완료 기준: M5 나사 4개 전체 체결 및 스텝모터-타공판 결합 완료'
+  source_pages:
+  - 4
+  - 5
+- id: step_02
+  order: 2
+  title: 모터 조립체에 프로파일 고정 볼트와 T너트 가체결
+  instruction: 모터-타공판 조립체의 타공판 네 모서리 중 위쪽 두 홀에 프로파일 고정 볼트 2개를 삽입한다. 각 볼트 끝에 프로파일 고정 T너트 1개씩을 끼워 가체결하되, 완전히 조이지 않는다.
+  required_parts:
+  - profile_fixing_bolt
+  - profile_t_nut
+  required_tools: []
+  safety_notes: []
+  preconditions:
+  - id: step_01_done
+    type: manual_confirmation
+    description: STEP 01의 모터-타공판 조립체에서 M5 나사 4개가 체결되어 있다.
+  completion_conditions:
+  - id: operator_confirmed
+    type: manual_confirmation
+    description: 타공판 상단 두 홀에 프로파일 고정 볼트 2개가 삽입되어 있고, 각 볼트 끝의 T너트 2개가 완전 체결되지 않은 가체결 상태이다.
+  error_conditions:
+  - id: visual_error_01
+    type: vision_review
+    description: 타공판 상단 홀 두 곳이 아닌 다른 홀에 프로파일 고정 볼트가 삽입된 경우 위치를 재확인한다.
+  - id: visual_error_02
+    type: vision_review
+    description: T너트가 누락되었거나 볼트에 완전 체결되어 다음 단계에서 프로파일 홈에 삽입할 수 없는 경우 완료로 판정하지 않는다.
+  visual_checks:
+  - id: visual_element_01
+    kind: required
+    description: 타공판 상단 두 홀을 관통한 프로파일 고정 볼트 2개
+    required: true
+  - id: visual_element_02
+    kind: required
+    description: 각 볼트 끝에 느슨하게 결합된 T너트 2개
+    required: true
+  - id: visual_relation_01
+    kind: required
+    description: 카메라에서 모터 축이 보이는 타공판 면을 기준으로 네 모서리 가운데 위쪽 두 모서리 홀에 프로파일 고정 볼트가 하나씩 있다.
+    required: true
+  - id: visual_relation_02
+    kind: required
+    description: 각 볼트는 타공판을 통과하며, 타공판 반대쪽 볼트 끝에 T너트가 하나씩 매달린다.
+    required: true
+  - id: visual_relation_03
+    kind: required
+    description: T너트는 타공판에 밀착 고정되지 않고 볼트 축 방향으로 삽입 여유가 보이는 가체결 상태여야 한다.
+    required: true
+  - id: visual_error_01
+    kind: error
+    description: 타공판 상단 홀 두 곳이 아닌 다른 홀에 프로파일 고정 볼트가 삽입된 경우 위치를 재확인한다.
+    required: false
+  - id: visual_error_02
+    kind: error
+    description: T너트가 누락되었거나 볼트에 완전 체결되어 다음 단계에서 프로파일 홈에 삽입할 수 없는 경우 완료로 판정하지 않는다.
+    required: false
+  references:
+    images:
+    - media/step_02/page_006.jpg
+    - media/step_02/page_007.jpg
+    videos: []
+  visual_state:
+    summary: 모터-타공판 조립체에 상단의 프로파일 연결용 볼트 2개와 T너트 2개가 느슨하게 추가된 상태이다.
+    new_elements:
+    - 타공판 상단 두 홀을 관통한 프로파일 고정 볼트 2개
+    - 각 볼트 끝에 느슨하게 결합된 T너트 2개
+    spatial_relations:
+    - 카메라에서 모터 축이 보이는 타공판 면을 기준으로 네 모서리 가운데 위쪽 두 모서리 홀에 프로파일 고정 볼트가 하나씩 있다.
+    - 각 볼트는 타공판을 통과하며, 타공판 반대쪽 볼트 끝에 T너트가 하나씩 매달린다.
+    - T너트는 타공판에 밀착 고정되지 않고 볼트 축 방향으로 삽입 여유가 보이는 가체결 상태여야 한다.
+    distinguish_prev: STEP 01의 모터-타공판 조립체에는 모터 결합용 M5 나사만 보였으나, 이 단계 후에는 타공판 상단 두 위치에 길고 큰 프로파일 고정 볼트와 T너트가 추가된다.
+    distinguish_next: 다음 단계에서는 두 T너트가 컨베이어 알루미늄 프로파일의 길이 방향 홈 내부에 들어가고, 모터 조립체가 컨베이어 측면에 위치한다.
+    camera_note: 모터 축이 보이는 타공판 면과 T너트가 있는 반대면을 모두 관찰하여, 상단 두 볼트와 T너트의 한 쌍씩 결합을 확인한다.
+    uncertain:
+    - T너트의 프로파일 홈 삽입에 적합한 회전 방향 및 실제 나사 물림 상태는 아직 프로파일에 장착되기 전에는 카메라로 확정할 수 없다.
+    - STEP 02 사용 부품 표에는 프로파일 고정 볼트가 '스텝모터 고정 나사와 다른 규격'으로만 표기되어 있으며, 전체 부품 목록의 M10 둥근머리 45mm 표기와의 대응은 문서 내 명시를 따른다.
+    source_evidence:
+    - 'STEP 02: 타공판 네 모서리 중 위쪽 두 홀에 프로파일 고정 볼트 2개 삽입'
+    - 'STEP 02 완료 기준: 각 볼트에 T너트 가체결 완료(본체결 아님)'
+  source_pages:
+  - 6
+  - 7
+- id: step_03
+  order: 3
+  title: 모터 조립체를 컨베이어 본체 프로파일에 유격 상태로 결합
+  instruction: 가체결된 T너트 2개를 컨베이어 본체 프로파일 홈에 삽입하고, 홈을 따라 슬라이딩하여 모터 조립체 위치를 맞춘다. 십자 드라이버로 프로파일 고정 볼트 2개를 조이되, 이후 벨트 조립을 위해 모터 조립체가 프로파일을 따라 움직일 수 있을 정도의 유격을 남긴다.
+  required_parts:
+  - conveyor_body
+  - profile_fixing_bolt
+  - profile_t_nut
+  required_tools:
+  - phillips_screwdriver
+  safety_notes:
+  - 이 단계에서는 프로파일 고정 볼트를 완전히 조이지 않는다. 타이밍 벨트 조립 및 위치·높이 조정을 위해 모터 조립체가 프로파일을 따라 움직일 수 있는 유격을 유지한다.
+  preconditions:
+  - id: step_02_done
+    type: manual_confirmation
+    description: STEP 02에서 모터-타공판 조립체 상단 두 볼트에 T너트 2개가 가체결되어 있다.
+  completion_conditions:
+  - id: operator_confirmed
+    type: manual_confirmation
+    description: 두 T너트가 컨베이어 프로파일 홈에 삽입되고, 모터 조립체가 컨베이어 본체에 매달린 상태에서 위치 조정 가능하도록 볼트 2개가 유격을 남긴 채 체결되어 있다.
+  error_conditions:
+  - id: visual_error_01
+    type: vision_review
+    description: T너트가 프로파일 홈 밖에 있거나 한 개만 홈에 삽입된 경우 완료로 판정하지 않는다.
+  - id: visual_error_02
+    type: vision_review
+    description: 모터 조립체가 전혀 슬라이딩되지 않을 정도로 완전 고정된 경우, STEP 04의 텐션 조정 전에 유격을 재확보한다.
+  - id: visual_error_03
+    type: vision_review
+    description: 프로파일 고정 볼트가 체결되지 않아 조립체가 지지되지 않는 경우 다음 단계로 진행하지 않는다.
+  visual_checks:
+  - id: visual_element_01
+    kind: required
+    description: 컨베이어 알루미늄 프로파일 홈 안에 들어간 T너트 2개
+    required: true
+  - id: visual_element_02
+    kind: required
+    description: 컨베이어 본체 측면에 위치한 모터-타공판 조립체
+    required: true
+  - id: visual_relation_01
+    kind: required
+    description: 모터-타공판 조립체의 타공판은 컨베이어 끝단의 알루미늄 프로파일 측면에 인접한다.
+    required: true
+  - id: visual_relation_02
+    kind: required
+    description: 두 T너트는 동일한 프로파일 홈 안에 있고, 타공판 상단 두 볼트 위치에서 조립체를 프로파일에 연결한다.
+    required: true
+  - id: visual_relation_03
+    kind: required
+    description: 모터 본체는 타공판 아래쪽에 매달리고, 모터 축 풀리는 컨베이어 본체 측 풀리와 같은 끝단 영역을 향한다.
+    required: true
+  - id: visual_error_01
+    kind: error
+    description: T너트가 프로파일 홈 밖에 있거나 한 개만 홈에 삽입된 경우 완료로 판정하지 않는다.
+    required: false
+  - id: visual_error_02
+    kind: error
+    description: 모터 조립체가 전혀 슬라이딩되지 않을 정도로 완전 고정된 경우, STEP 04의 텐션 조정 전에 유격을 재확보한다.
+    required: false
+  - id: visual_error_03
+    kind: error
+    description: 프로파일 고정 볼트가 체결되지 않아 조립체가 지지되지 않는 경우 다음 단계로 진행하지 않는다.
+    required: false
+  references:
+    images:
+    - media/step_03/page_008.jpg
+    videos: []
+  visual_state:
+    summary: 스텝모터가 장착된 검은색 타공판이 컨베이어 측면 알루미늄 프로파일에 결합되어 있으나, 프로파일 길이 방향으로 조정 가능한 상태이다.
+    new_elements:
+    - 컨베이어 알루미늄 프로파일 홈 안에 들어간 T너트 2개
+    - 컨베이어 본체 측면에 위치한 모터-타공판 조립체
+    spatial_relations:
+    - 모터-타공판 조립체의 타공판은 컨베이어 끝단의 알루미늄 프로파일 측면에 인접한다.
+    - 두 T너트는 동일한 프로파일 홈 안에 있고, 타공판 상단 두 볼트 위치에서 조립체를 프로파일에 연결한다.
+    - 모터 본체는 타공판 아래쪽에 매달리고, 모터 축 풀리는 컨베이어 본체 측 풀리와 같은 끝단 영역을 향한다.
+    distinguish_prev: 이전 단계에서는 T너트가 타공판 뒤 볼트 끝에 떠 있었으나, 이 단계 후에는 T너트가 은색 프로파일 홈 내부에 숨겨지고 조립체가 컨베이어에 연결된다.
+    distinguish_next: 다음 단계에서는 모터 축의 작은 풀리와 컨베이어 본체의 큰 풀리 사이에 검은색 타이밍 벨트가 폐루프로 걸린다.
+    camera_note: 프로파일의 길이 방향 홈, 타공판, 모터 본체를 한 프레임에 포함해 조립체가 프로파일에 연결되었는지와 위치 조정 가능 상태를 확인한다.
+    uncertain:
+    - 남겨야 하는 유격의 이동량 또는 체결 토크는 문서에 수치로 명시되어 있지 않으며 영상만으로 정량 판정할 수 없다.
+    - 프로파일 홈 내부 T너트의 회전·걸림 상태는 외부 카메라로 완전히 확인하기 어렵다.
+    - 문서는 모터 조립체의 정확한 프로파일 위치 또는 높이를 수치로 지정하지 않는다.
+    source_evidence:
+    - 'STEP 03: T너트를 컨베이어 본체 프로파일 홈에 삽입하고 홈을 따라 슬라이딩'
+    - '주의 문구 및 완료 기준: 볼트 2개 체결 후 완전 고정하지 않고 유격 유지'
+  source_pages:
+  - 8
+- id: step_04
+  order: 4
+  title: 타이밍 벨트 연결, 텐션 조정 및 모터 조립체 최종 고정
+  instruction: 타이밍 벨트를 모터 축 풀리와 컨베이어 본체 측 풀리에 걸어 연결한다. 벨트가 느슨하면 모터 조립체를 프로파일 홈을 따라 벨트에서 멀어지는 아래쪽 방향으로 이동해 텐션을 확보한다. 텐션이 적절해지면 십자 드라이버로 프로파일 고정 볼트 2개를 완전히 체결하여 모터 조립체를 최종 고정한다.
+  required_parts:
+  - timing_belt
+  - conveyor_body
+  - profile_fixing_bolt
+  required_tools:
+  - phillips_screwdriver
+  safety_notes: []
+  preconditions:
+  - id: step_03_done
+    type: manual_confirmation
+    description: STEP 03에서 모터 조립체가 컨베이어 프로파일에 유격을 남긴 상태로 결합되어 있고, 모터 축 풀리와 본체 측 풀리에 접근할 수 있다.
+  completion_conditions:
+  - id: operator_confirmed
+    type: manual_confirmation
+    description: 타이밍 벨트가 모터 축 풀리와 본체 측 풀리를 연결하고, 눈에 띄는 느슨함 없이 장력이 확보되며, 모터 조립체의 프로파일 고정 볼트 2개가 완전히 체결되어 유격이 없다.
+  error_conditions:
+  - id: visual_error_01
+    type: vision_review
+    description: 타이밍 벨트가 두 풀리 중 하나에만 걸려 있거나 풀리 톱니 경로에서 이탈한 경우 완료로 판정하지 않는다.
+  - id: visual_error_02
+    type: vision_review
+    description: 벨트에 눈에 띄는 처짐 또는 느슨함이 남아 있으면 모터 위치를 조정한다.
+  - id: visual_error_03
+    type: vision_review
+    description: 최종 체결 후 모터 조립체가 프로파일을 따라 이동하면 프로파일 고정 볼트 체결 상태를 재확인한다.
+  visual_checks:
+  - id: visual_element_01
+    kind: required
+    description: 모터 축 풀리와 본체 측 풀리를 동시에 감싼 타이밍 벨트
+    required: true
+  - id: visual_element_02
+    kind: required
+    description: 풀리 사이에서 서로 평행하게 이어지는 벨트의 두 직선 구간
+    required: true
+  - id: visual_relation_01
+    kind: required
+    description: 모터 축의 작은 풀리는 모터-타공판 조립체 쪽에 있고, 컨베이어 본체 측 풀리는 그 위쪽 또는 벨트 반대편 끝에 위치한다.
+    required: true
+  - id: visual_relation_02
+    kind: required
+    description: 타이밍 벨트는 두 풀리의 둘레를 모두 감싸 닫힌 고리를 이루며, 두 풀리 사이에 연속된 두 벨트 구간을 형성한다.
+    required: true
+  - id: visual_relation_03
+    kind: required
+    description: 모터-타공판 조립체는 프로파일에 밀착 고정되어 더 이상 프로파일 길이 방향으로 위치가 변하지 않아야 한다.
+    required: true
+  - id: visual_error_01
+    kind: error
+    description: 타이밍 벨트가 두 풀리 중 하나에만 걸려 있거나 풀리 톱니 경로에서 이탈한 경우 완료로 판정하지 않는다.
+    required: false
+  - id: visual_error_02
+    kind: error
+    description: 벨트에 눈에 띄는 처짐 또는 느슨함이 남아 있으면 모터 위치를 조정한다.
+    required: false
+  - id: visual_error_03
+    kind: error
+    description: 최종 체결 후 모터 조립체가 프로파일을 따라 이동하면 프로파일 고정 볼트 체결 상태를 재확인한다.
+    required: false
+  references:
+    images:
+    - media/step_04/page_009.jpg
+    videos: []
+  visual_state:
+    summary: 컨베이어 끝단에서 검은색 타이밍 벨트가 아래쪽 모터 축 풀리와 위쪽 컨베이어 본체 측 풀리를 연결하고, 모터 브라켓은 프로파일에 최종 고정된 상태이다.
+    new_elements:
+    - 모터 축 풀리와 본체 측 풀리를 동시에 감싼 타이밍 벨트
+    - 풀리 사이에서 서로 평행하게 이어지는 벨트의 두 직선 구간
+    spatial_relations:
+    - 모터 축의 작은 풀리는 모터-타공판 조립체 쪽에 있고, 컨베이어 본체 측 풀리는 그 위쪽 또는 벨트 반대편 끝에 위치한다.
+    - 타이밍 벨트는 두 풀리의 둘레를 모두 감싸 닫힌 고리를 이루며, 두 풀리 사이에 연속된 두 벨트 구간을 형성한다.
+    - 모터-타공판 조립체는 프로파일에 밀착 고정되어 더 이상 프로파일 길이 방향으로 위치가 변하지 않아야 한다.
+    distinguish_prev: STEP 03에는 모터 풀리와 본체 측 풀리 사이가 비어 있고 조립체가 슬라이딩 가능하지만, 이 단계 후에는 두 풀리가 벨트로 연결되고 모터 조립체의 유격이 사라진다.
+    distinguish_next: 다음 단계에서는 두 번째 검은색 타공판이 모터 조립체 위치에 맞춰 컨베이어 프로파일 상단에 추가로 결합된다.
+    camera_note: 두 풀리와 벨트 전체 경로, 그리고 프로파일에 닿는 모터측 타공판의 고정 볼트 위치를 한 시야에서 확인한다.
+    uncertain:
+    - 문서가 규정한 벨트 장력의 수치, 측정 방법 또는 허용 처짐량은 없으므로 '적절한 텐션'의 정량 판정은 카메라로 할 수 없다.
+    - 프로파일 고정 볼트의 실제 토크와 T너트의 내부 체결 상태는 카메라로 검증할 수 없다.
+    - 문서에는 벨트 톱니의 정렬 허용오차, 장력 수치, 볼트 체결 토크가 명시되어 있지 않다.
+    source_evidence:
+    - 'STEP 04: 모터 축 풀리(하단)와 컨베이어 본체 측 풀리(상단)에 타이밍 벨트 연결'
+    - '완료 기준: 벨트 느슨함 없음 및 프로파일 고정 볼트 완전 체결(유격 없음)'
+  source_pages:
+  - 9
+- id: step_05
+  order: 5
+  title: 두 번째 타공판을 컨베이어 본체에 결합
+  instruction: 남은 검은색 타공판의 상단 위치에 프로파일 고정 너트·볼트 세트 2개를 가체결한다. 타공판을 이전에 조립한 모터 조립체의 위치에 맞춰 컨베이어 본체 프로파일에 배치한 후, 십자 드라이버로 체결한다.
+  required_parts:
+  - black_perforated_plate
+  - profile_fixing_bolt
+  - profile_t_nut
+  - conveyor_body
+  required_tools:
+  - phillips_screwdriver
+  safety_notes: []
+  preconditions:
+  - id: step_04_done
+    type: manual_confirmation
+    description: STEP 04에서 타이밍 벨트가 연결되고 모터 조립체가 컨베이어 프로파일에 최종 고정되어 있다. 두 번째 검은색 타공판과 남은 프로파일 고정 너트·볼트 세트 2개가 준비되어 있다.
+  completion_conditions:
+  - id: operator_confirmed
+    type: manual_confirmation
+    description: 두 번째 검은색 타공판이 모터 조립체 위치에 맞춰 컨베이어 본체 프로파일에 결합되고, 해당 타공판의 프로파일 고정 너트·볼트 세트 2개가 체결되어 있다.
+  error_conditions:
+  - id: visual_error_01
+    type: vision_review
+    description: 두 번째 타공판에 프로파일 고정 너트·볼트 세트 2개가 없으면 완료로 판정하지 않는다.
+  - id: visual_error_02
+    type: vision_review
+    description: 타공판이 모터 조립체 위치에 맞춰 프로파일에 결합되지 않았거나 체결 후 위치가 유지되지 않으면 재조정한다.
+  visual_checks:
+  - id: visual_element_01
+    kind: required
+    description: 컨베이어 프로파일 상단에 추가된 두 번째 검은색 타공판
+    required: true
+  - id: visual_element_02
+    kind: required
+    description: 두 번째 타공판의 상단 체결 위치에 있는 프로파일 고정 너트·볼트 세트 2개
+    required: true
+  - id: visual_relation_01
+    kind: required
+    description: 두 번째 타공판은 모터가 직접 장착된 기존 타공판과 구별되는 별도 판이며, 컨베이어 프로파일 상단에 놓인다.
+    required: true
+  - id: visual_relation_02
+    kind: required
+    description: 두 번째 타공판은 아래 또는 측면의 기존 모터 조립체 위치에 맞춰 같은 컨베이어 끝단 영역에 배치된다.
+    required: true
+  - id: visual_relation_03
+    kind: required
+    description: 두 번째 타공판의 중앙 원형 개구부와 다수의 타공홀은 카메라에서 보일 수 있으며, 타공판 상단 체결 위치의 두 볼트가 프로파일 연결부를 형성한다.
+    required: true
+  - id: visual_error_01
+    kind: error
+    description: 두 번째 타공판에 프로파일 고정 너트·볼트 세트 2개가 없으면 완료로 판정하지 않는다.
+    required: false
+  - id: visual_error_02
+    kind: error
+    description: 타공판이 모터 조립체 위치에 맞춰 프로파일에 결합되지 않았거나 체결 후 위치가 유지되지 않으면 재조정한다.
+    required: false
+  references:
+    images:
+    - media/step_05/page_010.jpg
+    - media/step_05/page_011.jpg
+    videos: []
+  visual_state:
+    summary: 타이밍 벨트가 연결된 컨베이어 끝단에서, 기존 모터측 타공판과 별개의 두 번째 검은색 타공판이 컨베이어 프로파일 상단에 결합된 최종 상태이다.
+    new_elements:
+    - 컨베이어 프로파일 상단에 추가된 두 번째 검은색 타공판
+    - 두 번째 타공판의 상단 체결 위치에 있는 프로파일 고정 너트·볼트 세트 2개
+    spatial_relations:
+    - 두 번째 타공판은 모터가 직접 장착된 기존 타공판과 구별되는 별도 판이며, 컨베이어 프로파일 상단에 놓인다.
+    - 두 번째 타공판은 아래 또는 측면의 기존 모터 조립체 위치에 맞춰 같은 컨베이어 끝단 영역에 배치된다.
+    - 두 번째 타공판의 중앙 원형 개구부와 다수의 타공홀은 카메라에서 보일 수 있으며, 타공판 상단 체결 위치의 두 볼트가 프로파일 연결부를 형성한다.
+    distinguish_prev: STEP 04에서는 컨베이어에 모터측 타공판만 최종 고정되고 벨트가 연결되어 있으며, 이 단계 후에는 프로파일 상단에 별도의 검은색 타공판이 추가된다.
+    distinguish_next: null
+    camera_note: 모터가 달린 기존 타공판과 새로 장착된 타공판을 동시에 관찰하여 두 판이 서로 다른 부품임을 확인하고, 새 타공판의 프로파일 연결부 두 곳을 확인한다.
+    uncertain:
+    - 두 번째 타공판의 정확한 최종 좌표, 체결 토크 및 프로파일 홈 내부 T너트의 걸림 상태는 문서 또는 카메라 관찰만으로 정량 확인할 수 없다.
+    - STEP 05 도면은 두 번째 타공판의 세부 홀 선택과 최종 체결 토크를 명시하지 않는다.
+    source_evidence:
+    - 'STEP 05: 검은색 타공판 1개와 프로파일 고정 너트/볼트 세트 2개 사용'
+    - 'STEP 05: 모터 조립체 위치에 맞춰 타공판 체결, 완료 기준은 최종 체결 완료'
+  source_pages:
+  - 10
+  - 11

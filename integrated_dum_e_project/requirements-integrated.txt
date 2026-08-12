@@ -1,0 +1,9 @@
+-r llm/VoiceProcessing/requirements.txt
+PyYAML>=5.4,<7
+pypdf>=6,<7
+Pillow>=10,<13
+opencv-python>=4.5,<5
+fastapi>=0.100,<1
+uvicorn>=0.20,<1
+# RealSense runtime only; install a build compatible with the target Ubuntu/Python.
+# pyrealsense2
