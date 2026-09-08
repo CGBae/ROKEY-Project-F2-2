@@ -1,4 +1,31 @@
-# dum_E / JARVIS Cobot2 Workspace
+# DUM-E — 조립 검사와 로봇 스킬 연동
+
+[시연과 기술 설명 ↗](https://cgbae.github.io/projects/dume/) · [배철규 포트폴리오 ↗](https://cgbae.github.io/)
+
+## 프로젝트와 담당 역할
+
+- 기간: 2026.07.30–2026.08.13 · 4인 팀 · Doosan M0609 / RG2 / RealSense
+- 배철규 담당: 조립 지원 인터페이스, VLM 조립 검증, 로봇 스킬 연동
+- 이동·파지·도구 전달을 수행하는 물리 로봇 계층과 매뉴얼 생성은 팀 전체 시스템의 맥락으로 설명합니다.
+
+## 처음 보는 분을 위한 코드 안내
+
+| 확인할 내용 | 구현 위치 |
+| --- | --- |
+| 현재 단계·기준 이미지·관찰의 평가 입력 | [VLM 평가](integrated_dum_e_project/assembly_copilot/multimodal_assessor.py) |
+| 평가 조건과 작업 상태 | [조건 검사](integrated_dum_e_project/assembly_copilot/assessment_validator.py), [Tracker](integrated_dum_e_project/assembly_copilot/state_tracker.py) |
+| 현재 단계를 검사 스킬에 전달 | [TrackerStepContext](integrated_dum_e_project/robot_skills/step_context.py) |
+| 로봇 근접 검사와 ROS2 연결 | [InspectStepSkill](integrated_dum_e_project/robot_skills/inspect_step.py), [ROS2 Bridge](integrated_dum_e_project/robot_skills/ros_bridge.py) |
+| 설치·실행 진입점 | [준비 스크립트](scripts/setup_workspace.sh), [코파일럿 실행](scripts/run_jarvis.sh) |
+
+## 시연 버전과 현재 구현 범위
+
+시연은 8단계 매뉴얼, 포트폴리오의 코드 설명은 보존된 5단계 매뉴얼을 기준으로 합니다.
+조립 화면 평가는 조건 검사와 연속 판정을 거치지만, 로봇 근접 검사에는 같은 후속 상태 반영 절차가 모두 연결되어 있지 않습니다.
+완료 조건의 dict/속성 접근 불일치와 검사 feedback의 후속 판정·진도 전달은 보완 대상입니다.
+로봇 없이 가능한 확인 명령은 아래 [검증](#검증)에 있으며, 오프라인 확인과 실제 장비 시험의 범위는 구분합니다.
+
+---
 
 Doosan M0609 협동로봇, Intel RealSense, 고정 웹캠, YOLO, 음성/LLM/VLM 코파일럿을
 묶은 ROS 2 Humble 기반 작업공간입니다.
